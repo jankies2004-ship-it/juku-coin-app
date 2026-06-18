@@ -110,24 +110,23 @@ export default function ChildPage() {
   }, [loadData])
 
   const handleLogin = async (name: string, birthdate: string) => {
-    const { data: studentData, error } = await supabase
+    const { data: candidates, error } = await supabase
       .from('students')
       .select('*')
-      .eq('name', name)
       .eq('birthdate', birthdate)
-      .single()
-    if (error || !studentData) throw new Error('名前または生年月日が正しくありません')
+    if (error) throw new Error('ログインに失敗しました')
+    const studentData = candidates?.find(s => s.name === name)
+    if (!studentData) throw new Error('名前または生年月日が正しくありません')
     saveLocalSession({ id: studentData.id, role: 'child' })
     await loadData(studentData.id)
   }
 
   const handleSignUp = async (name: string, birthdate: string, grade?: string) => {
-    const { data: existing } = await supabase
+    const { data: candidates } = await supabase
       .from('students')
-      .select('id')
-      .eq('name', name)
+      .select('id, name')
       .eq('birthdate', birthdate)
-      .maybeSingle()
+    const existing = candidates?.find(s => s.name === name)
     if (existing) throw new Error('この名前と生年月日はすでに登録されています')
 
     const { data: newStudent, error } = await supabase
