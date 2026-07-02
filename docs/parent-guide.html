@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>小学部アプリ 保護者向け利用ガイド</title>
+<style>
+  @page { size: A4; margin: 9mm 12mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    color: #2d2d2d;
+    font-size: 9.1pt;
+    line-height: 1.26;
+  }
+  .page { width: 100%; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #4ade80, #14b8a6);
+    color: #fff;
+    border-radius: 12px;
+    padding: 7px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .header .title-block { display: flex; align-items: center; gap: 12px; }
+  .header .emoji { font-size: 28px; line-height: 1; }
+  .header h1 { font-size: 15.5pt; margin: 0; font-weight: 800; }
+  .header p { margin: 1px 0 0; font-size: 8.6pt; opacity: .95; }
+  .header .badge {
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-size: 8pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Intro strip */
+  .flow {
+    background: #f0fdf9;
+    border: 1px solid #99e6cf;
+    border-radius: 9px;
+    padding: 4px 14px;
+    font-size: 8.3pt;
+    margin-bottom: 4px;
+    text-align: center;
+    color: #0f766e;
+    font-weight: 600;
+  }
+
+  /* Access box */
+  .access {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .access .qr {
+    flex: 0 0 58px;
+    height: 58px;
+    border: 2px dashed #94a3b8;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7.7pt;
+    color: #64748b;
+    text-align: center;
+    padding: 3px;
+  }
+  .access .info {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 6px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .access .info .label { font-size: 7.9pt; color: #64748b; font-weight: 700; margin-bottom: 2px; }
+  .access .info .url-line {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #0f766e;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+    min-height: 14px;
+  }
+  .access .info .note { font-size: 7.5pt; color: #94a3b8; margin-top: 3px; }
+
+  h2.section-title {
+    font-size: 10pt;
+    font-weight: 800;
+    color: #0f766e;
+    margin: 5px 0 3px;
+    border-left: 5px solid #14b8a6;
+    padding-left: 8px;
+  }
+
+  /* Login card */
+  .login-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 7px 12px;
+    margin-bottom: 3px;
+  }
+  .login-card ol { margin: 3px 0 0; padding-left: 18px; }
+  .login-card li { margin-bottom: 1px; }
+  .callout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 8pt;
+    color: #92400e;
+    margin-top: 4px;
+  }
+
+  /* Feature grid */
+  .grid4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .feature {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 6px 10px;
+  }
+  .feature .f-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 9.1pt;
+    margin-bottom: 2px;
+    color: #0f766e;
+  }
+  .feature .f-head .fe { font-size: 13px; }
+  .feature p { margin: 1px 0; font-size: 8.1pt; color: #475569; }
+  .feature ul, .feature ol { margin: 2px 0 0; padding-left: 15px; font-size: 8.1pt; color: #475569; }
+  .feature ul li, .feature ol li { margin-bottom: 0; }
+
+  /* Coin table */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 10px;
+    align-items: start;
+  }
+  table.coin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    overflow: hidden;
+    font-size: 8.1pt;
+  }
+  table.coin-table th {
+    background: #ecfdf5;
+    color: #0f766e;
+    text-align: left;
+    padding: 4px 8px;
+    font-size: 7.9pt;
+    border-bottom: 1px solid #d1fae5;
+  }
+  table.coin-table td {
+    padding: 3px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+  table.coin-table tr:last-child td { border-bottom: none; }
+  .coin-value { font-weight: 800; white-space: nowrap; }
+  .silver { color: #64748b; }
+  .gold { color: #b45309; }
+
+  .child-box {
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 9px;
+    padding: 6px 11px;
+    font-size: 8pt;
+    color: #4c1d95;
+  }
+  .child-box .f-head { color: #6d28d9; font-weight: 800; font-size: 9.1pt; margin-bottom: 2px; display:flex; align-items:center; gap:6px; }
+  .child-box ul { margin: 2px 0 0; padding-left: 15px; }
+  .child-box li { margin-bottom: 0; }
+
+  .faq {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 8pt;
+  }
+  .faq .q { font-weight: 800; color: #334155; margin-top: 3px; }
+  .faq .q:first-child { margin-top: 0; }
+  .faq .a { color: #64748b; margin: 0 0 0; }
+
+  .footer {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #14b8a6;
+    padding-top: 3px;
+    font-size: 7.6pt;
+    color: #64748b;
+  }
+  .footer .school { font-weight: 700; color: #0f766e; }
+
+  .mobile-link {
+    text-align: center;
+    font-size: 9pt;
+    margin-bottom: 6px;
+  }
+  .mobile-link a {
+    color: #0f766e;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media print {
+    .mobile-link { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="mobile-link">📱 スマホで見やすい版は<a href="./parent-guide-mobile.html">こちら</a></div>
+<div class="page">
+
+  <div class="header">
+    <div class="title-block">
+      <div class="emoji">🪙</div>
+      <div>
+        <h1>小学部アプリ 保護者向け利用ガイド</h1>
+        <p>課題・宿題の提出でコインを貯めて、お子さまのやる気アップ！</p>
+      </div>
+    </div>
+    <div class="badge">保護者用</div>
+  </div>
+
+  <div class="flow">
+    📄 課題・宿題を写真で提出 → 🪙 コインをもらう → 🏆 校舎ランキングで競う → 🎯 お手伝いミッションでボーナス
+  </div>
+
+  <div class="access">
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" width="80" height="80"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M4 4.5h7m1 0h1m1 0h2m1 0h3m3 0h2m1 0h7M4 5.5h1m5 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m4 0h2m3 0h1m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m4 0h4m1 0h1M4 12.5h1m1 0h2m1 0h3m2 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h2M5 13.5h2m5 0h4m1 0h3m3 0h4m1 0h1m3 0h1M4 14.5h1m4 0h4m1 0h1m2 0h1m2 0h1m3 0h3m3 0h2M7 15.5h3m1 0h1m2 0h1m5 0h1m2 0h1m1 0h3m4 0h1M5 16.5h3m2 0h3m3 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2M4 17.5h1m2 0h3m1 0h1m6 0h1m1 0h2m1 0h1m2 0h1m3 0h3M4 18.5h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h3m1 0h3M5 19.5h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m5 0h1m4 0h1M4 20.5h2m1 0h1m2 0h1m4 0h1m2 0h2m2 0h1m1 0h2m1 0h3m1 0h1M9 21.5h1m2 0h2m1 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h3M4 22.5h1m3 0h1m1 0h2m3 0h1m1 0h3m4 0h1m1 0h3m1 0h1M6 23.5h2m3 0h1m1 0h2m2 0h2m2 0h2m2 0h2m3 0h1M5 24.5h1m2 0h1m1 0h2m1 0h3m1 0h2m2 0h2m1 0h7M12 25.5h1m2 0h1m4 0h3m1 0h1m3 0h5M4 26.5h7m1 0h1m1 0h2m2 0h1m2 0h4m1 0h1m1 0h2m1 0h1M4 27.5h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h2m3 0h2m2 0h1M4 28.5h1m1 0h3m1 0h1m4 0h2m2 0h4m1 0h5m1 0h2M4 29.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m4 0h1m2 0h2m2 0h1M4 30.5h1m1 0h3m1 0h1m1 0h2m2 0h3m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1M4 31.5h1m5 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1M4 32.5h7m1 0h1m3 0h1m5 0h4m1 0h2m2 0h1"/></svg></div>
+    <div class="info">
+      <div class="label">アプリのアクセス先</div>
+      <div class="url-line">https://juku-coin-app.vercel.app</div>
+      <div class="note">上記URLにアクセスするか、左のQRコードを読み取ってご利用ください。スマートフォンのホーム画面に追加しておくと便利です。</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">① はじめかた（ログイン方法）</h2>
+  <div class="login-card">
+    <ol>
+      <li>まず<strong>お子さま自身がアプリで新規登録</strong>してください（「こども」→「はじめて使う方はこちら」から、なまえ・生年月日・校舎・学年を入力）。</li>
+      <li>保護者の方は、トップ画面の<strong>「保護者」</strong>を選び、<strong>お子さまと同じ「なまえ」「生年月日」</strong>を入力してログインしてください。</li>
+      <li>生年月日は<strong>西暦8桁の数字</strong>で入力します（例：2016年4月12日 → <code>20160412</code>）。</li>
+    </ol>
+    <div class="callout">💡 保護者用の別パスワードはありません。お子さまの登録情報（なまえ・生年月日）でログインする仕組みです。きょうだいが複数人いる場合は、ログイン後の「コイン確認」タブから追加登録できます。</div>
+  </div>
+
+  <h2 class="section-title">② 保護者ができること</h2>
+  <div class="grid4">
+    <div class="feature">
+      <div class="f-head"><span class="fe">📄</span>課題提出</div>
+      <p>お子さまが取り組んだ課題・宿題を写真に撮って提出すると、その場で🥈シルバーコインが1枚もらえます。</p>
+      <ul>
+        <li>きょうだいがいる場合は提出対象を選択</li>
+        <li>「提出履歴」タブで週ごとに確認可能</li>
+      </ul>
+    </div>
+    <div class="feature">
+      <div class="f-head"><span class="fe">🪙</span>コイン確認</div>
+      <p>お子さま（きょうだい全員分）のコイン残高を確認できます。</p>
+      <ul>
+        <li>きょうだいの追加・解除もここから</li>
+        <li>追加は名前＋生年月日で紐づけ</li>
+      </ul>
+    </div>
+    <div class="feature">
+      <div class="f-head"><span class="fe">🏆</span>ランキング</div>
+      <p>同じ校舎に通うお子さま同士のコイン獲得ランキングを確認できます。</p>
+      <ul>
+        <li>🥈シルバー1点・🥇ゴールド5点の合計で順位決定</li>
+      </ul>
+    </div>
+    <div class="feature">
+      <div class="f-head"><span class="fe">🎯</span>ミッション設定</div>
+      <p>「お手伝い」を3つまで設定できます（例：9時までに寝る／部屋を掃除する）。</p>
+      <ul>
+        <li>お子さまの「ボーナス」画面に表示</li>
+        <li>3つ全部達成で🥇ゴールドコイン+1</li>
+        <li>完了チェックは保護者が入力</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">③ コインのしくみ</h2>
+  <div class="two-col">
+    <table class="coin-table">
+      <tr><th>もらい方</th><th>コイン</th></tr>
+      <tr><td>📄 課題・宿題を1枚提出</td><td class="coin-value silver">🥈 シルバー +1</td></tr>
+      <tr><td>🏅 がんばったで賞（先生から）</td><td class="coin-value silver">🥈 シルバー +1</td></tr>
+      <tr><td>🎯 お手伝いミッション3つ達成</td><td class="coin-value gold">🥇 ゴールド +1</td></tr>
+      <tr><td>🔄 シルバー5枚をゴールドに交換（こども画面）</td><td class="coin-value gold">🥇 ゴールド +1</td></tr>
+    </table>
+    <div class="child-box">
+      <div class="f-head">🧒 お子さまの画面では…</div>
+      <ul>
+        <li>提出枚数に応じてキャラクターが進化（レベルアップ）</li>
+        <li>「ミヤチャレンジ」：🥈2枚でガチャに挑戦（1日1回、20%で🥇当たり）</li>
+        <li>校舎ランキングやボーナスミッションの達成確認もできます</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">④ よくあるご質問</h2>
+  <div class="faq">
+    <p class="q">Q. パスワードを忘れました。</p>
+    <p class="a">A. パスワードはありません。お子さまの登録時の「なまえ」「生年月日（8桁）」で毎回ログインします。</p>
+    <p class="q">Q. きょうだいをまとめて管理したい。</p>
+    <p class="a">A. 「コイン確認」タブの「きょうだいの管理」から、名前と生年月日を入力して追加してください。追加後はコイン残高・提出履歴をまとめて確認できます。</p>
+    <p class="q">Q. 提出した課題が反映されません。</p>
+    <p class="a">A. アップロード後に「提出完了」の表示が出ているかご確認ください。表示されない場合は通信環境をご確認の上、再度お試しください。</p>
+  </div>
+
+  <h2 class="section-title">⑤ ホーム画面への追加方法</h2>
+  <div class="grid4">
+    <div class="feature">
+      <div class="f-head"><span class="fe">🍎</span>iPhone（Safari）</div>
+      <ol>
+        <li>Safariでアプリのページを開く</li>
+        <li>下部メニューの「共有」ボタン（□に↑）をタップ</li>
+        <li>「ホーム画面に追加」を選択</li>
+        <li>右上の「追加」をタップして完了</li>
+      </ol>
+    </div>
+    <div class="feature">
+      <div class="f-head"><span class="fe">🤖</span>Android（Chrome）</div>
+      <ol>
+        <li>Chromeでアプリのページを開く</li>
+        <li>右上の「⋮」（メニュー）をタップ</li>
+        <li>「ホーム画面に追加」を選択</li>
+        <li>「追加」→「追加」をタップして完了</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout">💡 ホーム画面に追加すると、アイコンをタップするだけでアプリのようにすぐ開けます。ブラウザでURLを入力する手間がなくなり便利です。</div>
+
+  <div class="footer">
+    <span>ご不明な点は校舎スタッフまでお気軽にお問い合わせください。</span>
+    <span class="school">小学部アプリ</span>
+  </div>
+
+</div>
+</body>
+</html>

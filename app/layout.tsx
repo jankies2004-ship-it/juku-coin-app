@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "塾コインアプリ | みずほ台校",
+  title: "小学部アプリ",
   description: "プリント提出・コイン管理アプリ",
 };
 
